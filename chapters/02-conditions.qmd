@@ -284,6 +284,8 @@ for each $i \in I(x)$. By the second part, $d_\varepsilon \in T_F(x)$. Since $T_
 is closed, letting $\varepsilon \to 0^+$ gives $d \in T_F(x)$.
 \end{proof}
 
+## Karush-Kuhn-Tucker Theorem
+
 The necessary optimality conditions for a local solution of (P) are:
 
 \begin{theorem}[Karush-Kuhn-Tucker]
