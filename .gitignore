@@ -1,0 +1,8 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+book_cache/
+book_figures/
+*.pdf
+*.tex

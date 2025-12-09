@@ -1,0 +1,29 @@
+# Preface
+
+
+This tiny book presents the theory of optimization for mathematical programming problems: the minimization of functions defined on $\mathbb{R}^n$ subject to a finite number of equality and inequality constraints.
+
+The notes are organized as follows:
+
+* Chapter 1: Hyperplane separation theorems and Farkas' lemma.
+* Chapter 2: Necessary and sufficient conditions (both first and second order) for a given point to be an optimal solution.
+* Chapter 3: Cost minimization worked examples.
+* Chapter 4: Utility maximization worked examples.
+* Chapter 5: Envelope theorem.
+
+The goals are:
+
+* Cover what I consider are some gaps between @varian_microeconomics_1992 and/or 
+  @jehle_advanced_2011 compared to @mascolell_microeconomic_1995.
+* Provide a concise reference for students by presenting the results using consistent 
+  notation and terminology.
+* Provide a basis for more advanced topics in optimization, such as convex analysis and 
+  variational calculus.
+
+Much of the content in these notes is a proper organization of sketches and office hours discussion with Luis Armando Dissett Vélez (1963-2021), who was a great professor at Pontificia Universidad Católica de Chile. Many of the proofs and examples are what we discussed and tried to read (and re-read many times) from @mccullagh_generalized_1989, @clarke_optimization_1990, @bertsekas_nonlinear_1999 @casella_statistical_2002, @vohra_advanced_2005, and @aliprantis_infinite_2006.
+
+As he used to say: "A good statistician knows that sometimes you have to increase the sample size to get something closer to a representative result. Therefore, read different authors until the notation 'converges' to something you can understand and work with."
+
+\begin{center}
+Don't panic!
+\end{center}

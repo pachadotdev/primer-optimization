@@ -1,0 +1,615 @@
+# Optimality Conditions
+
+## Existence of Minima
+
+In calculus courses, it is shown that a sufficient condition for a function to attain its maximum and minimum on a
+compact set is continuity. This result is known as the Weierstrass Theorem, and one of its many proofs is freely
+available in @border_ec_2020 [p. 11, Appendix]. However, as we will see now, semicontinuity will be sufficient.
+
+\begin{definition}[Lower Semicontinuity]
+\label{def:semicontinuous}
+A function $f: D \subset \mathbb{R}^n \to \mathbb{R}$ is said to be \emph{lower semicontinuous} (LSC) at $x_0 \in D$ if
+for every sequence $x_k \to x_0$ such that $\{f(x_k)\}$ is convergent, we have $\lim_k f(x_k) \geq f(x_0)$.
+Equivalently, $f$ is LSC at $x_0$ if for every $\lambda < f(x_0)$ there exists a neighborhood $B(x_0, \delta)$ such
+that $\lambda < f(x)$ for all $x \in B(x_0, \delta)$. We say that $f$ is lower semicontinuous if it is LSC at every
+point.
+\end{definition}
+
+\begin{example}
+Any continuous function is LSC. Such is the case of $f(x) = |x|$ at $x_0 = 0$ (differentiability aside).
+
+The function
+\begin{equation*}
+    f(x) = \begin{cases}
+    1 & \text{if } x < 0 \\
+    x & \text{if } x \geq 0
+    \end{cases}
+\end{equation*}
+
+is LSC at $x_0 = 0$ but not continuous. Take the sequence $x_k = -1/k \to 0$ from the left, then $f(x_k) = 1$ for all
+$k$ and therefore $\lim_k f(x_k) = 1 \geq f(0) = 0$. Take the sequence $x_k = 1/k \to 0$ from the right, then
+$f(x_k) = 1/k$ for all $k$ and therefore $\lim_k f(x_k) = 0 = f(0)$. Hence, the condition for LSC holds.
+
+The function
+\begin{equation*}
+    f(x) = \begin{cases}
+    -1 & \text{if } x < 0 \\
+    x & \text{if } x \geq 0
+    \end{cases}
+\end{equation*}
+
+is not LSC at $x_0 = 0$. Take the sequence $x_k = -1/k \to 0$ from the left, then $f(x_k) = -1$ for all $k$ and
+therefore $\lim_k f(x_k) = -1 < f(0) = 0$. Hence, the condition for LSC does not hold.
+\end{example}
+
+\begin{proposition}[Properties of Lower Semicontinuity]
+\label{prp:semicontinuous-properties}
+\leavevmode
+\begin{enumerate}
+\item $f$ is continuous at $x_0$ if and only if both $f$ and $-f$ are LSC at $x_0$.
+\item $f: \mathbb{R}^n \to \mathbb{R}$ is LSC if and only if the epigraph of $f$,
+$\text{epi}(f) := \{(x, \alpha) : f(x) \leq \alpha\}$, is a closed set in $\mathbb{R}^{n+1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Weierstrass, LSC Version]
+\label{thm:weierstrass}
+Let $f: F \subset \mathbb{R}^n \to \mathbb{R}$ be LSC with $F$ compact. Then $f$ attains its minimum, that is, there
+exists $x_0 \in F$ such that $f(x_0) = \inf\{f(x) : x \in F\}$.
+\end{theorem}
+
+\begin{proof}
+Let $m := \inf\{f(x) : x \in F\}$ and choose a sequence $(x_k) \in F$ such that $m = \lim_k f(x_k)$. Since $F$ is
+compact, passing eventually to a subsequence we may assume that $x_k$ converges to a point $x_0 \in F$. From the LSC at
+$x_0$ it follows that $m = \lim_k f(x_k) \geq f(x_0)$ and therefore $m = f(x_0) = \min\{f(x) : x \in F\}$.
+\end{proof}
+
+When the feasible set $F$ is not compact, we can show the existence of a minimum for problem (P) if we assume that the
+function is inf-bounded (or coercive), that is
+$\lim_{\|x\| \to \infty} f(x) = +\infty$, since in this case the level sets $\{x \in \mathbb{R}^n : f(x) \leq \lambda\}$
+are compact for each $\lambda \in \mathbb{R}$.
+
+## First-Order Optimality Conditions
+
+There are necessary and sufficient conditions for a point $x_0$ to be a local minimum of the primal problem
+	\begin{equation}
+	\min\{f(x) : x \in F\}, \tag{P}
+	\end{equation}
+where $f: \mathbb{R}^n \to \mathbb{R}$ and $F \subset \mathbb{R}^n$. When $F = \mathbb{R}^n$, if $x_0 \in F$ is a
+local minimum there exists $\delta > 0$ such that $f(x_0) \leq f(x) \forall x \in B(x_0, \delta)$, and for
+each $d \in \mathbb{R}^n$ and small $t > 0$,
+	\begin{equation}
+	\label{eq:local-min-direction}
+	f(x_0 + td) - f(x_0) \geq 0.
+	\end{equation}
+
+Assuming $f$ is differentiable at $x_0$, dividing by $t$ and taking the limit as $t \downarrow 0$ yields
+$\nabla f(x_0)^\top d \geq 0$. Since $d$ is arbitrary, we obtain the necessary optimality condition for the
+unconstrained case: $\nabla f(x_0) = 0$.
+
+However, with the constraint $x \in F$ and $x_0$ on the boundary of $F$, the point $x_0 + td$ may not lie in $F$, and
+\eqref{eq:local-min-direction} may not hold for any $d \in \mathbb{R}^n$.
+
+This motivates introducing the set of directions along which one can move within $F$ starting from $x_0$.
+\begin{definition}[Tangent Cone]
+\label{def:tangent-cone}
+The tangent cone to the set $F$ at the point $x_0$ is defined as
+	\begin{equation*}
+	T_F(x_0) := \{d \in \mathbb{R}^n : \exists t_k \to 0^+, d_k \to d \text{ such that } x_0 + t_k d_k \in F\}.
+	\end{equation*}
+\end{definition}
+
+**Properties:**
+
+\begin{enumerate}
+	\item $T_F(x_0) = \{d \in \mathbb{R}^n : d = \lim(x_k - x_0)/t_k \text{ with } x_k \in F, x_k \to x_0,
+		t_k \to 0^+\}$
+	\item $T_F(x_0) = T_{\bar{F}}(x_0)$.
+	\item $T_F(x_0)$ is a closed cone (it always contains $d = 0$).
+	\item $T_F(x_0)$ may not be convex.
+	\item If $x_0 \in \text{int}(F)$ then $T_F(x_0) = \mathbb{R}^n$.
+\end{enumerate}
+
+Hence, assume $f$ is differentiable.
+
+\begin{theorem}[Necessary and Sufficient Conditions]
+\label{thm:nec-suff-conditions}
+If $x_0$ is a local minimum of (P) then the necessary condition (NC) is satisfied,
+	\begin{equation}
+	\nabla f(x_0)^\top d \geq 0 \: \forall d \in T_F(x_0). \tag{NC}
+	\end{equation}
+Conversely, if $x_0 \in F$ (feasible point) and the sufficient condition (SC)
+	\begin{equation}
+	\nabla f(x_0)^\top d > 0 \: \forall d \in T_F(x_0) \setminus \{0\}, \tag{SC}
+	\end{equation}
+then $x_0$ is a strict local minimum of P.
+\end{theorem}
+
+\begin{proof}
+For the necessary condition, let $d \in T_F(x_0)$ so that there exist $t_k \to 0^+$ and $d_k \to d$ such that $x_0 +
+t_k d_k \in F$. Since $x_0$ is a local minimum of (P), for $k$ sufficiently large we have
+$f(x_0 + t_k d_k) - f(x_0) \geq 0$. Dividing by $t_k$ and taking the limit we obtain $\nabla f(x_0)^\top d \geq 0$.
+
+For the sufficient condition, proceed by contradiction. If $x_0$ is not a strict local minimum of (P), there
+exists $x_k \in F$ with $x_k \to x_0$, $x_k \neq x_0$, and $f(x_k) \leq f(x_0)$. Passing to a subsequence,
+$d_k := (x_k - x_0)/\|x_k - x_0\| \to d_0 \in T_F(x_0) \setminus \{0\}$. Since $f(x_k) =
+f(x_0) + \nabla f(x_0)^\top (x_k - x_0) + \|x_k - x_0\| r(\|x_k - x_0\|) \leq f(x_0)$, dividing by $\|x_k - x_0\|$ and
+letting $k \to +\infty$ we obtain $\nabla f(x_0)^\top d_0 \leq 0$ that contradicts the hypothesis.
+\end{proof}
+
+**Remark.** The necessary condition is not sufficient, and the sufficient condition is not necessary:
+
+\begin{enumerate}
+	\item $f(x) = x^3$, $F = [-1, 1]$, $x_0 = 0$: here $f'(x_0) = 0$ and $T_F(x_0) = \mathbb{R}$, yet $x_0$ is not a
+		local minimum.
+	\item $f(x) = x^2$, $F = [-1, 1]$, $x_0 = 0$: here $x_0$ is a local minimum but $f'(x_0) = 0$, so (SC) fails.
+\end{enumerate}
+
+If we define the normal cone to $F$ at $x_0$ as $N_F(x_0) := \{u \in \mathbb{R}^n : u^\top d \leq 0 \text{ for all } d
+\in T_F(x_0)\}$, then (NC) can be written as $-\nabla f(x_0) \in N_F(x_0)$.
+
+## The Convex Case
+
+Recall that for a convex set $D \subset \mathbb{R}^n$, a function $f: D \to \mathbb{R}$ is convex if
+$f((1 - \lambda)x + \lambda y) \leq (1 - \lambda)f(x) + \lambda f(y) \forall x, y \in D$ and $\lambda \in [0, 1]$.
+
+Recall the following characterizations:
+
+\begin{enumerate}
+	\item If $f$ is differentiable on an open set containing $D$, then $f$ is convex iff $f(y) \geq f(x) +
+		\nabla f(x)^\top (y - x) \forall x, y \in D$.
+	\item If $f$ is twice differentiable on an open set containing $D$, then $f$ is convex iff $\nabla^2 f(x)$ is
+		positive semi-definite for each $x \in D$.
+\end{enumerate}
+
+\begin{proposition}[Local Minima are Global for Convex Functions]
+\label{prp:convex-local-global}
+Let $f: D \to \mathbb{R}$ be convex with $D$ convex. Then every local minimum of $f$ on $D$ is a global minimum of $f$
+on $D$.
+\end{proposition}
+
+\begin{proof}
+Let $x_0$ be a local minimum of $f$ on $D$ and let $x$ be an arbitrary point of $D$. Since $D$ is convex, the point
+$x_\lambda := (1 - \lambda)x_0 + \lambda x$ belongs to $D \forall \lambda \in (0, 1)$. Moreover, the convexity of $f$
+implies
+	\begin{equation}
+	\label{eq:convex-ineq}
+	f(x_\lambda) \leq (1 - \lambda)f(x_0) + \lambda f(x).
+	\end{equation}
+As $\lambda \to 0$, $x_\lambda \to x_0$. Since $x_0$ is a local minimum, $f(x_\lambda) \geq f(x_0)$ for
+small $\lambda$, which combined with \eqref{eq:convex-ineq} gives $f(x_0) \leq f(x)$. Since $x$ is
+arbitrary, $x_0$ is a global minimum.
+\end{proof}
+
+\begin{theorem}[Optimality for Convex Problems]
+\label{thm:convex-optimality}
+Let $f: D \to \mathbb{R}$, $F \subset D$ convex, and $f$ differentiable on an open set containing $F$. Then $f$ has a
+global minimum over $F$ at $x_0$ if and only if $\nabla f(x_0)^\top d \geq 0 \forall d \in T_F(x_0)$.
+\end{theorem}
+
+\begin{proof}
+It suffices to show (NC) implies global optimality. For arbitrary $x \in F$, $(x - x_0) \in T_F(x_0)$ (take $x_k := 
+t_k x + (1 - t_k)x_0 \in F$ with $t_k \to 0$). By convexity and (NC),
+	\begin{equation*}
+	f(x) \geq f(x_0) + \nabla f(x_0)^\top (x - x_0) \geq f(x_0)
+	\end{equation*}
+which proves the global optimality of $x_0$.
+\end{proof}
+
+**Remark.** $(x - x_0) \in T_F(x_0)$ when $F$ is convex. For a convex set $F$ and $x_0 \in F$, the tangent cone is
+$T_F(x_0) = \{\lambda(x - x_0) : \lambda \geq 0, x \in F\}$.
+
+## Constraint Qualifications and the Linearizing Cone
+
+A necessary condition for $x_0 \in F$ to be a local minimum of $\min \{f(x) : x \in F\}$ is
+$\nabla f(x_0)^\top d \geq 0 \forall d \in T_F(x_0)$. This condition is not easily applicable since computing the
+tangent cone can be difficult, which motivates introducing more structure on $F$.
+
+Consider the case where the feasible set $F$ is given by a finite set of equalities and inequalities:
+	\begin{equation*}
+	F = \{x \in \mathbb{R}^n : g_i(x) \leq 0, \forall i \in I; h_j(x) = 0, \forall j \in J\}
+	\end{equation*}
+where $I = \{1, \ldots, p\}$ and $J = \{1, \ldots, q\}$, and the functions $g_i, h_j$ map from $\mathbb{R}^n$ to
+$\mathbb{R}$. In practice, feasible sets take this form. The tangent cone structure is as follows.
+
+For active inequalities, we require $\nabla g_i(x)^\top d \leq 0$; for equalities, $\nabla h_j(x)$ is orthogonal to the
+manifold $h_j(x) = 0$. This motivates the linearizing cone:
+
+\begin{definition}[Linearizing Cone]
+\label{def:linearizing-cone}
+The linearizing cone at $x$ is defined as
+	\begin{equation*}
+	L_F(x) := \{d \in \mathbb{R}^n : \nabla g_i(x)^\top d \leq 0, \forall i \in I(x); \nabla h_j(x)^\top d = 0, 
+	\forall j \in J\}
+	\end{equation*}
+where $I(x) := \{i \in I : g_i(x) = 0\}$ is the set of indices of the active constraints, that is, those that
+effectively participate in the local structure of $F$.
+\end{definition}
+
+The Mangasarian-Fromovitz constraint qualification determines when $T_F(x) = L_F(x)$:
+
+\begin{definition}[Mangasarian-Fromovitz Constraint Qualification]
+\label{def:mfcq}
+The Mangasarian-Fromovitz constraint qualification (MF) holds at $x$ if:
+\begin{enumerate}
+	\item $\{\nabla h_j(x) : j \in J\}$ is linearly independent.
+	\item There exists $\bar{d} \in \mathbb{R}^n$ such that $\nabla h_j(x)^\top \bar{d} = 0 \forall j \in J$ and
+		$\nabla g_i(x)^\top \bar{d} < 0 \forall i \in I(x)$.
+\end{enumerate}
+\end{definition}
+
+A sufficient condition for (MF) is the linear independence constraint qualification (LICQ): the set
+$\{\nabla h_j(x)\}_{j \in J} \cup \{\nabla g_i(x)\}_{i \in I(x)}$ is linearly independent. However, (MF) is more general
+than linearly independent gradients.
+
+\begin{theorem}[Tangent Cone Equals Linearizing Cone]
+\label{thm:tangent-linearizing}
+Under the (MF) hypothesis we have $T_F(x) = L_F(x)$.
+\end{theorem}
+
+\begin{proof}
+The proof has three parts.
+
+\emph{Verify that $T_F(x) \subset L_F(x)$.}
+
+If $d \in T_F(x)$, there exist $x_k \in F$ and $t_k \to 0^+$ with $d = \lim_k (x_k - x)/t_k$. For all
+$i \in I(x)$, $g_i(x_k) - g_i(x) \leq 0$. Differentiability of $g$ gives
+$\nabla g_i(x)^\top (x_k - x) + \|x_k - x\| r(\|x_k - x\|) \leq 0$ with $r(\|x_k - x\|) \to 0$ as
+$k \to \infty$. Thus $\nabla g_i(x)^\top d \leq 0$. Similarly, $\nabla h_j(x)^\top d = 0$.
+
+\emph{Prove that $L_F(x) \subset T_F(x)$.}
+
+Let $d \in L_F(x)$ and consider the nonlinear system $h_j(x + td + Au) = 0, \: j \in J$ in the variables $(t, u)$,
+where $A$ is the matrix whose columns are $\nabla h_j(x)$. The point $(t, u) = (0, 0)$ is a solution of this system and
+the Jacobian matrix with respect to $u$ at this point is $A^\top A$, which is invertible due to hypothesis (MF)(a).
+Therefore, by the implicit function theorem, there exists a solution $u(t)$ that is continuously differentiable around
+$t = 0$ with $u(0) = 0$. Thus $x(t) := x + td + Au(t)$ satisfies $h_j(x(t)) = 0$ for all
+$j \in J$ near $t = 0$. Differentiating: $\frac{d}{dt} h_j(x(\cdot))(0) =
+\nabla h_j(x)^\top [d + A\dot{u}(0)] = 0$. Since $\nabla h_j(x)^\top d = 0$ and $A^\top A$ is invertible,
+$\dot{u}(0) = 0$, hence $\dot{x}(0) = d$.
+
+The trajectory $x(t)$ satisfies $h_j(x(t)) = 0$. For inequalities, assume momentarily that
+$\nabla g_i(x)^\top d < 0 \forall i \in I(x)$. Since $g_i(x(t)) = g_i(x) +
+t\nabla g_i(x)^\top d + tr(t)$ with $r(t) \to 0$ as $t \to 0$, we have $g_i(x(t)) < 0 \forall i \in I$ and
+small $t > 0$.
+
+Thus $x(t) \in F$ for small $t > 0$, and since $d = \lim_k (x(t_k) - x)/t_k$ for any
+$t_k \to 0^+$, we have $d \in T_F(x)$.
+
+\emph{Prove the general case $d \in L_F(x)$.}
+
+Without assuming strict inequalities and for each $\varepsilon > 0$, the vector $d_\varepsilon := d +
+\varepsilon \bar{d}$ belongs to $L_F(x)$ and satisfies the strict inequalities $\nabla g_i(x)^\top d_\varepsilon < 0$
+for each $i \in I(x)$. By the second part, $d_\varepsilon \in T_F(x)$. Since $T_F(x)$
+is closed, letting $\varepsilon \to 0^+$ gives $d \in T_F(x)$.
+\end{proof}
+
+The necessary optimality conditions for a local solution of (P) are:
+
+\begin{theorem}[Karush-Kuhn-Tucker]
+\label{thm:kkt}
+Let $x_0$ be a local minimum for problem (P) such that $T_F(x_0) = L_F(x_0)$ (for example when (MF) holds). Then there
+exist multipliers $\lambda = (\lambda_1, \ldots, \lambda_p)$ and $\mu = (\mu_1, \ldots, \mu_q)$ such that
+\begin{align*}
+& \nabla_x L(x_0, \lambda, \mu) = 0 \tag{KKT} \\
+& \lambda_i g_i(x_0) = 0 \\
+& h_j(x_0) = 0 \\
+& g_i(x_0) \leq 0 \\
+& \lambda_i \geq 0
+\end{align*}
+where
+\begin{equation*}
+L(x, \lambda, \mu) = f(x) + \sum_{i \in I} \lambda_i g_i(x) + \sum_{j \in J} \mu_j h_j(x)
+\end{equation*}
+is called the Lagrangian function associated with (P).
+\end{theorem}
+
+\begin{proof}
+The abstract necessary condition gives
+\begin{equation*}
+\nabla f(x_0)^\top d \geq 0 \: \forall d \in T_F(x_0).
+\end{equation*}
+Since $T_F(x_0) = L_F(x_0)$, the result follows directly from Farkas' Lemma. Write the system defining $L_F(x_0)$ as
+\begin{align*}
+& \nabla g_i(x_0)^\top d \leq 0 \: \forall i \in I(x_0) \\
+& \nabla h_j(x_0)^\top d = 0 \: \forall j \in J.
+\end{align*}
+By Farkas' Lemma, the inequality $\nabla f(x_0)^\top d \geq 0$ holds for all $d$ satisfying the above system if and
+only if there exist constants $\lambda_i \geq 0 \forall i \in I(x_0)$ and $\mu_j \forall j \in J$ such that
+\begin{equation*}
+\nabla f(x_0) + \sum_{i \in I(x_0)} \lambda_i \nabla g_i(x_0) + \sum_{j \in J} \mu_j \nabla h_j(x_0) = 0.
+\end{equation*}
+Extending $\lambda$ by setting $\lambda_i = 0 \forall i \in I \setminus I(x_0)$ gives the desired result.
+\end{proof}
+
+\begin{definition}[KKT Multiplier Set]
+\label{def:kkt-multipliers}
+The set of all multipliers $(\lambda, \mu)$ that satisfy conditions (KKT) will be denoted $\Lambda(x_0)$.
+\end{definition}
+
+Furthermore, Farkas' Lemma provides and interpretation for the multipliers. For a vector $(\lambda, \mu)$ satisfying
+(KKT), non-null entries of $\lambda$ correspond to active constraints at $x_0$ and correspond to shadow prices, as in
+the following example.
+
+## Economic Interpretation of KKT Multipliers
+
+\begin{example}[Flower Shop Problem]
+A flower shop can make only 2 types of floral arrangements ($x_1$ and $x_2$) using 3 types of flowers: roses, tulips,
+and hibiscus. The flower requirements for each arrangement, flower availability, and prices are given by:
+
+\begin{center}
+\begin{tabular}{l|c|c|c}
+Flower & $x_1$ & $x_2$ & Availability \\
+\hline
+Roses & 3 & 1 & 300 \\
+Tulips & 1 & 1 & 140 \\
+Hibiscus & 1 & 3 & 300 \\
+Price & 20 GBP & 10 GBP &
+\end{tabular}
+\end{center}
+
+The primal optimization problem (P) faced by the shop is:
+\begin{align*}
+\max\: & 20x_1 + 10x_2 \\
+\text{s.t. } & 3x_1 + x_2 \leq 300 \\
+& x_1 + x_2 \leq 140 \\
+& x_1 + 3x_2 \leq 300 \\
+& x_1, x_2 \geq 0
+\end{align*}
+
+The dual problem represents the problem of a consumer who wants to determine the unit price to offer for each type of
+flower if they want to buy all the flowers from the shop. The dual problem is:
+\begin{align*}
+\min\: & 300y_1 + 140y_2 + 300y_3 \\
+\text{s.t. } & 3y_1 + y_2 + y_3 \geq 20 \\
+& y_1 + y_2 + y_3 \geq 10 \\
+& y_1, y_2, y_3 \geq 0
+\end{align*}
+
+To solve (P), the previous results apply to minimize a convex function given a set of restrictions of the form
+$g(x) \leq 0$ and $h(x) = 0$. It is possible to either minimize $-f(x)$ subject to the same restrictions or maximize
+$f(x)$ subject to $-g(x) \leq 0$ and $h(x) = 0$.
+
+Following the second option, the problem becomes:
+\begin{align*}
+\max\: & 20x_1 + 10x_2 \\
+\text{s.t. } & 3x_1 + x_2 \leq 300 \\
+& 140 - x_1 - x_2 \geq 0 \\
+& 300 - x_1 - 3x_2 \geq 0 \\
+& x_1, x_2 \geq 0
+\end{align*}
+
+From which the KKT system can be derived from the Lagrangian function:
+\begin{equation*}
+L(x, \lambda, \mu) = 20x_1 + 10x_2 + \lambda_1(3x_1 + x_2 - 300) + \lambda_2(140 - x_1 - x_2) +
+\lambda_3(300 - x_1 - 3x_2) + \mu_1 x_1 + \mu_2 x_2
+\end{equation*}
+
+If the solution is $x_1^*, x_2^* > 0$, the previous results indicate that $\mu_1 = \mu_2 = 0$, in which case the KKT
+system is:
+\begin{align*}
+& 20 + 3\lambda_1 - \lambda_2 - \lambda_3 = 0 \\
+& 10 + \lambda_1 - \lambda_2 - 3\lambda_3 = 0 \\
+& \lambda_1(3x_1^* + x_2^* - 300) = 0 \\
+& \lambda_2(140 - x_1^* - x_2^*) = 0 \\
+& \lambda_3(300 - x_1^* - 3x_2^*) = 0 \\
+& 3x_1^* + x_2^* \leq 300 \\
+& 140 - x_1^* - x_2^* \geq 0 \\
+& 300 - x_1^* - 3x_2^* \geq 0 \\
+& \lambda_1, \lambda_2, \lambda_3 \geq 0
+\end{align*}
+
+Summing the first two equations gives $10 + 2\lambda_1 + 2\lambda_3 = 0$, for which $\lambda_1 = -5$ and $\lambda_3 = 0$
+is a solution. Substituting into the first equation gives $\lambda_2 = 5$. This leads to $3x_1^* + x_2^* = 300$ and
+$x_1^* + x_2^* = 140$, which can be solved to give $x_1^* = 80$ and $x_2^* = 60$.
+
+Similarly, the complementary slackness from the dual problem gives:
+\begin{align*}
+& (3 x_1^1 + x_2^* + \bar{y}_3 - 300) \cdot y_1^* = 0 \\
+& (x_1^* + x_2^* - 140) \cdot y_2^* = 0 \\
+& (x_1^* + 3x_2^* - 300) \cdot y_3^* = 0 \\
+& (20 - 3 y_1^* - y_2^* - y_3^*) \cdot x_1^* = 0 \\
+& (10 - y_1^* - y_2^* - y_3^*) \cdot x_2^* = 0
+\end{align*}
+
+Using $(x_1^*, x_2^*) = (80, 60)$, we find that $y_1^* = 5$, $y_2^* = 5$, and $y_3^* = 0$. The optimal value of both
+problems is 2200 GBP.
+
+The interpretation is that the flower shop will sell roses and tulips at a price of 5 GBP each and will give away
+hibiscus for free, but only if everything is sold as a package. This makes sense because if they sell all the roses and
+tulips they will not be able to make any profit from the hibiscus.
+\end{example}
+
+**Remarks.**
+
+\begin{enumerate}
+	\item The nonlinear system of equations (KKT), in the unknowns $(x_0, \lambda, \mu) \in \mathbb{R}^{n+p+q}$, is
+		known as the Karush-Kuhn-Tucker system, and the vectors in $\Lambda(x_0)$ are called Karush-Kuhn-Tucker
+		multipliers. Note that under condition (LICQ) the set $\Lambda(x_0)$ reduces to a single point.
+	\item The condition "$\lambda_i g_i(x_0) = 0$" is called the complementary slackness condition and requires that the
+		multipliers associated with inactive constraints be zero. In other words, only active constraints should be
+		taken into consideration.
+	\item It should be clear that KKT conditions are only necessary. Find an example!
+\end{enumerate}
+
+## Second-Order Conditions
+
+Since the KKT conditions are only necessary, we need second-order conditions to identify points satisfying KKT that are
+not local minima. We assume $f, g_i, h_j$ are all $C^2$ (twice continuously differentiable).
+
+The second-order conditions use the critical cone $K(x_0)$:
+
+\begin{definition}[Critical Cone]
+\label{def:critical-cone}
+The critical cone at $x_0$ is defined as
+\begin{equation*}
+K(x_0) := \left\{d \in \mathbb{R}^n : \begin{array}{l} \nabla h_j(x_0)^\top d = 0, \: j \in J \\ \nabla g_i(x_0)^\top
+d \leq 0, \: i \in I(x_0) \\ \nabla f(x_0)^\top d \leq 0 \end{array}\right\}
+\end{equation*}
+\end{definition}
+
+\begin{theorem}[Second-Order Necessary Condition]
+\label{thm:second-order-necessary}
+Let $x_0$ be a local minimum for problem (P) and suppose that (MF) is satisfied. Then, for all $d \in K(x_0)$ there
+exists a multiplier $(\lambda, \mu) \in \Lambda(x_0)$ such that
+\begin{equation*}
+d^\top \nabla_x^2 L(x_0, \lambda, \mu) d \geq 0.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+To simplify, let us assume (LICQ). Let $d \in K(x_0)$, define $I_d(x_0) := \{i \in I(x_0) :
+\nabla g_i(x_0)^\top d = 0\}$, and consider the system
+\begin{align*}
+g_i(x) &= 0 \: \forall i \in I_d(x_0) \\
+h_j(x) &= 0 \: \forall j \in J.
+\end{align*}
+
+As in the KKT proof, the implicit function theorem yields a $C^2$ trajectory $x(t)$ near $t = 0$ with $g_i(x(t)) = 0:\
+\forall i \in I_d(x_0)$, $h_j(x(t)) = 0  \forall j \in J$, $x(0) = x_0$, and $\dot{x}(0) = d$. By continuity,
+$g_i(x(t)) < 0 \forall i \in I \setminus I_d(x_0)$ and small $t$, so $x(t) \in F$ near $t = 0$.
+
+Since $x_0$ is a local minimum for (P) and $x(t)$ is feasible, $t = 0$ minimizes $t \mapsto f(x(t))$. Since
+$\nabla f(x_0)^\top d = 0$,
+\begin{equation*}
+0 \leq \frac{d^2}{dt^2} f(x(\cdot))(0) = d^\top \nabla^2 f(x_0) d + \nabla f(x_0)^\top \ddot{x}(0).
+\end{equation*}
+
+Similarly, by construction of $x(t)$:
+\begin{align*}
+0 &= \frac{d^2}{dt^2} g_i(x(\cdot))(0) = d^\top \nabla^2 g_i(x_0) d + \nabla g_i(x_0)^\top \ddot{x}(0) \:
+	\forall i \in I_d(x_0) \\
+0 &= \frac{d^2}{dt^2} h_j(x(\cdot))(0) = d^\top \nabla^2 h_j(x_0) d + \nabla h_j(x_0)^\top \ddot{x}(0) \:
+	\forall j \in J.
+\end{align*}
+
+Multiplying by $\lambda_i$, $\mu_j$ and summing gives $d^\top \nabla_x^2 L(x_0, \lambda, \mu) d \geq 0$.
+\end{proof}
+
+The sufficient conditions differ from the necessary ones in two ways:
+
+1. The Hessian must be strictly positive definite on $K(x_0)$.
+2. No constraint qualification (MF or LICQ) is required.
+
+\begin{theorem}[Second-Order Sufficient Condition]
+\label{thm:second-order-sufficient}
+Let $x_0$ be a feasible point and suppose that the following condition is satisfied:
+	\begin{equation}
+	\forall d \in K(x_0) \setminus \{0\} \exists (\lambda, \mu) \in \Lambda(x_0) : d^\top \nabla_x^2 L(x_0, \lambda, \mu)
+	d > 0. \tag{SOSC}
+	\end{equation}
+Then $x_0$ is a strict local minimum.
+\end{theorem}
+
+\begin{proof}
+If $x_0$ is not a strict local minimum, there exists $x_k \in F$ with $x_k \to x_0$, $x_k \neq x_0$, and $f(x_k) \leq
+f(x_0)$.
+
+Passing to a subsequence, $d_k := (x_k - x_0)/\|x_k - x_0\| \to d \neq 0$. We show $d$ is a critical direction. Since
+$d \in T_F(x_0) \subset L_F(x_0)$,
+\begin{equation*}
+0 \geq f(x_k) - f(x_0) = \nabla f(x_0)^\top (x_k - x_0) + \|x_k - x_0\| r(\|x_k - x_0\|)
+\end{equation*}
+where $r(\|x_k - x_0\|) \to 0$ as $k \to \infty$. Dividing by $\|x_k - x_0\|$ and taking the limit gives
+$\nabla f(x_0)^\top d \leq 0$.
+
+Let $(\lambda, \mu)$ be the multiplier associated with $d$ in condition (SOSC). Since $L(\cdot, \lambda, \mu) \in C^2$
+and $(\lambda, \mu) \in \Lambda(x_0)$, we have
+\begin{equation*}
+L(x_k, \lambda, \mu) = L(x_0, \lambda, \mu) + \tfrac{1}{2}(x_k - x_0)^\top \nabla_x^2 L(x_0, \lambda, \mu)(x_k - x_0) +
+\|x_k - x_0\|^2 r(\|x_k - x_0\|)
+\end{equation*}
+where $r(\|x_k - x_0\|) \to 0$ as $k \to \infty$. From conditions (KKT),
+\begin{equation*}
+L(x_k, \lambda, \mu) \leq f(x_k) \leq f(x_0) = L(x_0, \lambda, \mu)
+\end{equation*}
+Combined with the above,
+\begin{equation*}
+d^\top \nabla_x^2 L(x_0, \lambda, \mu) d \leq 0
+\end{equation*}
+which is a contradiction.
+\end{proof}
+
+\begin{example}[Back to the flower shop]
+Since the objective function and the constraints are linear for the flower shop problem, they are convex. Therefore, by Theorem
+\ref{thm:convex-optimality}, the KKT conditions are sufficient for optimality.
+\end{example}
+
+\begin{example}
+For the classic Cobb-Douglas utility maximization with two goods:
+\begin{align*}
+\max\: & u(x_1, x_2) = x_1^\alpha x_2^{\beta} \\
+\text{s.t. } & p_1 x_1 + p_2 x_2 \leq w \\
+& x_1, x_2 \geq 0
+\end{align*}
+with $\alpha, \beta \in (0, 1)$, $\alpha + \beta = 1$, $p_1, p_2, w > 0$, the KKT conditions yield the optimal solution
+\begin{equation*}
+x_i^* = \frac{\alpha w}{p_i},\: i = 1, 2.
+\end{equation*}
+
+The Lagrangian function is:
+\begin{equation*}
+L(x_1, x_2, \lambda, \mu_1, \mu_2) = x_1^\alpha x_2^{\beta} + \lambda(w - p_1 x_1 - p_2 x_2) + \mu_1 x_1 +
+\mu_2 x_2
+\end{equation*}
+
+Because Cobb-Douglas preferences are monotonic, the budget constraint is always active at the optimum, therefore the
+complementary slackness condition leads to $w - p_1 x_1^* - p_2 x_2^* = 0$, $\mu_1 = 0$, and $\mu_2 = 0$.
+
+The KKT system is:
+\begin{align*}
+& \alpha x_1^{\alpha - 1} x_2^{\beta} - \lambda p_1 + \mu_1 = 0 \\
+& \beta x_1^\alpha x_2^{\beta - 1} - \lambda p_2 + \mu_2 = 0 \\
+& \lambda(w - p_1 x_1 - p_2 x_2) = 0 \\
+& x_1, x_2 \geq 0 \\
+& \mu_1 x_1 = 0 \\
+& \mu_2 x_2 = 0 \\
+& \lambda, \mu_1, \mu_2 \geq 0
+\end{align*}
+
+Substituting $\mu_1 = 0$ and $\mu_2 = 0$ into the first two equations and solving for $\lambda$ gives:
+\begin{equation*}
+\lambda = \frac{\alpha x_1^{\alpha - 1} x_2^{\beta}}{p_1} = \frac{\beta x_1^\alpha x_2^{\beta - 1}}{p_2}
+\end{equation*}
+
+From which we obtain the optimal solution:
+\begin{equation*}
+x_1^* = \frac{\alpha w}{p_1},\: x_2^* = \frac{\beta w}{p_2}.
+\end{equation*}
+
+It remains to verify that the second-order sufficient condition holds. The Hessian of the Lagrangian function is:
+\begin{equation*}
+\nabla_x^2 L(x_1, x_2, \lambda, \mu_1, \mu_2) = \begin{bmatrix}
+\alpha(\alpha - 1)x_1^{\alpha - 2} x_2^{\beta} & \alpha \beta x_1^{\alpha - 1} x_2^{\beta - 1} \\
+\alpha \beta x_1^{\alpha - 1} x_2^{\beta - 1} & \beta(\beta - 1)x_1^\alpha x_2^{\beta - 2}
+\end{bmatrix}
+\end{equation*}
+At the optimal point $(x_1^*, x_2^*)$, for any $d = (d_1, d_2) \neq 0$ in the critical cone:
+\begin{eqnarray*}
+d^\top \nabla_x^2 L(x_1^*, x_2^*, \lambda, 0, 0) d &=& 
+d_1^2 \alpha(\alpha - 1)(x_1^*)^{\alpha - 2} (x_2^*)^{\beta} \\
+&\text{ }& + 2 d_1 d_2 \alpha \beta (x_1^*)^{\alpha - 1} (x_2^*)^{\beta - 1} \\
+&\text{ }& + d_2^2 \beta(\beta - 1)(x_1^*)^\alpha (x_2^*)^{\beta - 2} \\
+&\propto & d_1 d_2 < 0,
+\end{eqnarray*}
+with $\alpha, \beta \in (0,1)$ the sign of the quadratic form is proportional to $d_1 d_2$.
+
+The values of $d$ in the critical cone satisfy:
+\begin{equation*}
+\nabla f(x_0)^\top d = \alpha (x_1^*)^{\alpha - 1} (x_2^*)^{\beta} d_1 + \beta (x_1^*)^{\alpha} (x_2^*)^{\beta - 1} d_2 \leq 0
+\end{equation*}
+which implies that $d_1$ and $d_2$ have opposite signs, and therefore this verifies the second-order sufficient condition for a maximum.
+\end{example}
+
+## Extensions to the Non-Differentiable Case
+
+The above results extend to non-differentiable functions via subdifferentials and generalized gradients. This topic is
+beyond our scope.
+
+@clarke_optimization_1990 is perhaps the best reference for non-differentiable optimization. Clarke's results provide
+the foundation for more recent work, including the generalization of the Hyperplane Separation Theorem and KKT
+conditions for non-convex sets in @jofre_nonconvex_2006, and Walrasian Equilibrium with diverse utility functions in
+@correa_some_2005.
+
+More recently, @jofre_stability_2022 apply convex analysis tools to marginal utility and other fundamental economic
+concepts, examining ordinal utility assumptions and reviewing post-WWII economic literature.

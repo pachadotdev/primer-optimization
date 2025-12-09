@@ -1,0 +1,179 @@
+# Utility maximization
+
+## Linear
+
+\begin{example}\label{utility-linear}
+Assume that the Salsacian tourists visiting Titirilqu\'en achieve a certain level of well-being or utility from consuming a basket of $n$ products. A market study has revealed that their utility function is the following:
+	\begin{equation*}u(x) = \sum_{i=1}^n \alpha_i x_i\end{equation*}
+where $\alpha_i \geq 0$ $\forall i\in\{1,\ldots , n\}$ and $\sum_{i=1}^n \alpha_i = 1$. The goal is to obtain the highest possible level of utility knowing that the budget is limited. 
+
+Due to the form of the function presented, in some cases the optimal solution must be worked out carefully (same as \ref{cost-linear}).
+
+The problem has the same structure as the previous example, so the Lagrangian is
+\begin{equation*}L(x,\lambda) = \sum_{i=1}^n \alpha_i x_i + \lambda \left(w-\sum_{i=1}^n p_i x_i \right)\end{equation*}
+and the first-order conditions are the following:
+	\begin{gather}
+	\label{mu4} \frac{\partial L}{\partial x_i} = \alpha_i - \lambda p_i = 0 \: \forall i \in \{1,\ldots , n\} \tag{*}
+	\end{gather}
+	\begin{gather}
+	\label{mu5} \frac{\partial L}{\partial \lambda} = w - \sum_{i=1}^n p_i x_i = 0 \tag{**}
+	\end{gather}
+These conditions do not have a direct solution. 
+
+From \eqref{mu4} we have that $\lambda = \alpha_i / p_i$ but we must be careful and consider
+	\begin{equation*}\lambda = \max_i \frac{\alpha_i}{p_i}\end{equation*}	
+thus we are considering a unique solution to the problem when the ratio that maximizes $\lambda$ is unique. If for some $j$ we have $\alpha_j / p_j < \lambda$ then $x_j = 0$.
+
+From \eqref{mu5} we have that
+	\begin{equation*}
+	x_j  = \begin{cases}
+	\frac{w}{p_j} & \text{ if } i=j \cr
+	0			  & \text{ if } i\neq j
+	\end{cases}
+	\end{equation*}
+
+The solution is unique when it is not interior and it must hold that
+	\begin{equation*}\frac{\alpha_i}{p_i} \geq \lambda \: \forall i \in \{1,\ldots , n\}\end{equation*}
+Interior solutions occur when the problem does not have a unique solution. In case the solution is not unique, any convex combination of the demands is a valid solution to the problem. 
+
+Let $D$ be the set of feasible demands that solve the problem, we define $D$ as follows:
+	\begin{equation*}D = \left\{\frac{w}{p_i} e_j : \frac{\alpha_j}{p_j} \geq \frac{\alpha_i}{p_i} \: \forall i=1,\ldots , n \right\}\end{equation*}
+where $e_j$ denotes the $j$-th component of the canonical basis of $\mathbb{R}^n$. Then the solution to the problem is any $x_j \in D$.
+
+The condition for the solution of the problem to be unique is that there exists only one ratio $\alpha_i / p_i$ compatible with
+	\begin{equation*}\lambda = \max_i \frac{\alpha_i}{x_i}\end{equation*}
+and thus we guarantee that the solution is not interior.
+
+To obtain an expression for the utility level, we directly substitute the last result into $u(x) = \sum_{i=1}^n \alpha_i x_i$ and obtain
+	\begin{equation*}u(x) = \frac{w\alpha_i}{p_i}\end{equation*}
+in the case where the solution is not interior. If the objective function and the constraint are equal, we have
+	\begin{equation*}u(x) = w \cdot \sum_{i=1}^1 \gamma_i \frac{\alpha_i}{p_i}\end{equation*}
+where $\gamma \in [0,1]$ and $\sum_{i=1}^n \gamma_i = 1$.
+\end{example}
+
+**Remark.** The KKT multipliers in \ref{utility-linear} have the same interpretation as in \ref{cost-linear}.
+
+## Quasilinear
+
+\begin{example}\label{utility-quasilinear}
+Assume that the average Conservian tourist visiting Titirilqu\'en has the following utility function for the consumption of a basket of $n$ products and a numeraire good:
+	\begin{equation*}u(x,y) = \beta_1 \sum_{i=1}^n  \alpha_i \ln (x_i) + \beta_2 y\end{equation*}
+where $(x_1,\ldots,x_{m},y)\in \mathbb{R}^n$, $\beta_i > 0$, $\alpha_i > 0$ $\forall i\in\{1,\ldots , n\}$ and $\sum_{i=1}^n \alpha_i = 1$.
+
+The problem can be solved using the Lagrangian but one must be careful about corner solutions and zero multipliers.
+
+We must be careful when working with the presented function using the Lagrangian. Now we have the difficulty that the solution may be interior depending on the parameters of the problem. The demands, unlike the previous examples, must be worked as piecewise functions.
+
+The utility maximization problem follows a structure analogous to the previous example, so the Lagrangian is
+\begin{equation*}L(x,\lambda) = \beta_1 \sum_{i=1}^n  \alpha_i \ln (x_i) + \beta_2 y + \lambda \left(w-\sum_{i=1}^n p_i x_i - p_y y \right)  \end{equation*}
+For an interior solution to exist, it suffices to take the first-order conditions
+	\begin{align}
+	\label{mu1} \frac{\partial L}{\partial x_i} & =  \frac{\beta_1 \alpha_i}{x_i} - \lambda p_i = 0 \: \forall i \in \{1,\ldots , n\} \tag{*} \\
+	\label{mu2} \frac{\partial L}{\partial y} & = \beta_2 - \lambda p_y = 0 \tag{**} 
+	\end{align}
+From equations \eqref{mu1} and \eqref{mu2} we obtain respectively
+	\begin{equation*}x_i = \frac{\alpha_i \beta_1}{\lambda p_i} \quad \text{and} \quad \lambda = \frac{\beta_2}{p_y}\end{equation*}
+Combining both results
+	\begin{equation*}x_i = \frac{\alpha_i \beta_1 p_y}{\beta_2 p_i}\end{equation*}
+and therefore
+	\begin{equation*}p_i x_i = \frac{\alpha_i \beta_1 p_y}{\beta_2}\end{equation*}
+Applying $\sum_{i=1}^n (\cdot)$ to this last expression
+	\begin{equation*}\sum_{i=1}^n p_i x_i  = \frac{\beta_1 p_y}{\beta_2} \end{equation*}
+When $y>0$ we have $\sum_{i=1}^n p_i x_i \neq w$ and from this we conclude that
+	\begin{equation*}y = w-\frac{\beta_1 p_y}{\beta_2}\end{equation*}
+We must keep in mind that the condition for this to effectively be an interior solution is 
+	\begin{equation*}w > \frac{\beta_1 p_y}{\beta_2} \end{equation*}
+In case the above holds with a greater than or equal sign, we will have $y \geq 0$.
+
+In the case 
+	\begin{equation*}w < \frac{\beta_1 p_y}{\beta_2} \end{equation*} 
+we will have that at the optimum $y = 0$ and all that remains of the problem is to solve equation \eqref{mu1}.
+
+Rearranging \eqref{mu1} we obtain
+	\begin{gather}
+	\label{mu3} \lambda = \frac{\alpha_i \beta_1}{p_i x_i} \tag{***}
+	\end{gather}
+Applying $\sum_{i=1}^n (\cdot)$ we obtain
+	\begin{equation*}\lambda w = \beta_1 \end{equation*}
+Substituting \eqref{mu3} into this we obtain
+	\begin{equation*}x_i  = \frac{\alpha_i w}{p_i}\end{equation*}
+Therefore, the solution to the problem in terms of the parameters is
+	\begin{align*}
+	x_i =  
+	\begin{cases}
+	\displaystyle \frac{\alpha_i \beta_1 p_y}{\beta_2 p_i} 	 & \text{ if } w \geq \displaystyle \frac{\beta_1 p_y}{\beta_2} \cr
+	\cr
+	\displaystyle \frac{\alpha_i w}{p_i} 		 			 & \text{ if } w < \displaystyle \frac{\beta_1 p_y}{\beta_2}
+	\end{cases} 
+	\: \text{and} \:
+	y  = 
+	\begin{cases}
+	w - \displaystyle \frac{\beta_1 p_y}{\beta_2} & \text{ if } \: w \geq \displaystyle \frac{\beta_1 p_y}{\beta_2} 
+	\\ \smallskip
+	0 											  & \text{ if } \: w < \displaystyle \frac{\beta_1 p_y}{\beta_2}
+	\end{cases}
+	\end{align*}
+
+For an interior solution it must hold that 
+	\begin{equation*}w > \frac{\beta_1 p_y}{\beta_2}\end{equation*}
+For the solution to be valid (positive values given the nature of the problem) is why we previously separated by cases in terms of the parameters. The development carried out guarantees the uniqueness of the solution given by a vector $(x,y)\in \mathbb{R}^{n+1}$.
+\end{example}
+
+## Cobb-Douglas
+
+\begin{example}\label{utility-cobb-douglas}
+The average citizen of Titirilqu\'en has the followig utility function for the consumption of a basket of $n$ products:
+	\begin{equation*}u(x) = \prod_{i=1}^n x_i^{\alpha_i}\end{equation*}
+where $\alpha_i > 0$ $\forall i$ and $\sum_{i=1}^n \alpha_i = 1$. Their consumption constraint is given by an income $w$ that is spent entirely on perfectly divisible products, which are sold at a price $p_i$ each. The goal is to maximize the utility level subject to the budget constraint.
+
+The problem to solve is:
+	\begin{equation*}
+	\begin{array}{cl}
+	\displaystyle \max_x 		& \prod_{i=1}^n x_i^{\alpha_i} 	 \\[1ex]
+	\text{s.t.}					& \sum_{i=1}^n p_i x_i = w
+	\end{array}
+	\end{equation*}
+
+From the maximization problem, the Lagrangian is
+	\begin{equation*}L(x,\lambda) = \prod_{i=1}^n x_i^{\alpha_i} + \lambda\left(w-\sum_{i=1}^n p_i x_i\right)\end{equation*}
+and the first-order conditions are the following:
+	\begin{align} 
+	\label{cd3} \frac{\partial L}{\partial x_i} &= \frac{\alpha_i \prod_{i=1}^n x_i^{\alpha_i}}{x_i} - \lambda p_i = 0 \tag{*} \\ 
+	\label{cd4} \frac{\partial L}{\partial \lambda} &= w - \sum_{i=1}^n p_i x_i = 0 \tag{**}
+	\end{align}
+
+Since $u(x) = \prod_{i=1}^n x_i^{\alpha_i}$, we substitute into \eqref{cd3} and obtain
+	\begin{gather} \label{cd5} 
+	\alpha_i u = \lambda p_i x_i \tag{***}
+	\end{gather}
+From this we obtain $\lambda$ in terms of $(u,\alpha,p,x)$
+	\begin{equation*}\lambda = \frac{\alpha_i u}{p_i x_i}\end{equation*}
+
+Consider that $w = \sum_{i=1}^n p_i x_i$ and $\sum_{i=1}^n \alpha_i = 1$, so in \eqref{cd5} we add terms by applying the
+summation $\sum_{i=1}^n (\cdot)$
+	\begin{equation*}u =  \lambda w\end{equation*}
+If we substitute this into \eqref{cd5} we obtain
+	\begin{equation*} \alpha_i w = p_i x_i\end{equation*}
+We only need to rearrange and obtain the demand for the $j$-th input (the indices are independent) in terms of $(w,\alpha,p)$
+	\begin{equation*}x_j = \frac{w \alpha_j}{p_j}\end{equation*}
+
+We directly substitute the last result into $u(x) = \prod_{i=1}^n x_i^{\alpha_i}$ and obtain
+	\begin{equation*}u(x) = w \prod_{i=1}^n \left(\frac{\alpha_i}{p_i}\right)^{\alpha_i}\end{equation*}
+\end{example}
+
+## Leontief (Fixed-Proportions)
+
+\begin{example}\label{utility-leontief}
+When Salsacian and Conservian tourists return home from Titirilqu\'en, they achieve a certain level of well-being or utility from consuming a basket of $n$ products and their utility function is the following:
+	\begin{equation*}u(x) = \min_{i}\{\alpha_i x_i\}\end{equation*}
+where $\alpha_i > 0$ $\forall i\in\{1,\ldots , n\}$. For $n\geq 2$ the function is not differentiable.
+
+The problem has the same structure as the previous example but it is not possible to solve using the Lagrangian. However, it is not very difficult to notice that the vector $x$ of optimal demands is such that
+	\begin{equation*}\alpha_1 x_1 = \ldots = \alpha_n x_n\end{equation*}
+Each of the arguments is equal to a constant value $\alpha_i x_i = k$, then we have
+	\begin{equation*}p_j x_j = \alpha_i x_i \frac{p_j}{\alpha_j}\end{equation*}
+applying the summation $\sum_{j=1}^n (\cdot)$ we arrive at 
+	\begin{equation*}
+	w= \alpha_i x_i \sum_{j=1}^n \frac{p_j}{\alpha_j} \: \Rightarrow \: x_i = \frac{w}{\alpha_i \sum_{j=1}^n \frac{p_j}{\alpha_j}}
+	\end{equation*}
+\end{example}

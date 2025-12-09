@@ -1,0 +1,242 @@
+# Cost minimization
+
+We will now present some examples in which we must solve a Lagrangian function consisting of $n+1$ variables. It is important to review these problems in detail since they provide a formulation for generalized cases.
+
+## Linear
+
+\begin{example}\label{cost-linear}
+We will now illustrate a case where both the objective function and the constraint are linear. This is done with the purpose of giving an interpretation to the Lagrange multiplier that we will present during the development of the exercise and will revisit later.
+
+Assume that the representative hot dogs factory that exports to Titirilqu\'en has the following production function:
+	\begin{equation*}f(x)=\sum_{i=1}^n \alpha_i x_i\end{equation*}
+Due to the form of the function presented, the optimal solution to the problem may lead to a non-interior solution. If the solution is non-interior, then the condition of parallelism of the gradients of the objective function and the constraint is not satisfied. In such a case, we cannot find the solution directly using the Lagrangian.
+
+The problem has the same structure as the two previous examples. Therefore, the Lagrangian of the problem is
+\begin{equation*}L(x,\lambda)=\sum_{i=1}^n w_i x_i - \lambda \left(\sum_{i=1}^n \alpha_i x_i - q\right)\end{equation*}
+and the first-order conditions are the following:
+	\begin{gather}
+	\label{mc1} \frac{\partial L}{\partial x_i} = w_i - \lambda \alpha_i = 0 \: \forall i \in \{1,\ldots , n\} \tag{*}
+	\end{gather}
+	\begin{gather}
+	\label{mc2} \frac{\partial L}{\partial \lambda} = \sum_{i=1}^n \alpha_i x_i - q = 0 \tag{**}
+	\end{gather}
+These conditions do not have a direct solution. 
+
+From \eqref{mc1} we have that $\lambda = w_i / \alpha_i$ but we must be careful and consider
+	\begin{equation*}\lambda = \min_i \frac{w_i}{\alpha_i}\end{equation*}	
+thus we are considering a unique solution to the problem when there exists a unique ratio that minimizes $\lambda$. If for some $j$ we have $w_j / \alpha_j > \lambda$ then $x_j = 0$.
+
+From \eqref{mc2} we have that
+	\begin{equation*}
+	x_j = \begin{cases}
+	\frac{q}{\alpha_j}  & \text{ if } i=j \cr
+	0			  		& \text{ if } i\neq j
+	\end{cases}
+	\end{equation*}
+
+Interior solutions occur when the problem does not have a unique solution. In case the solution is not unique, any convex combination of the demands is a valid solution to the problem. 
+
+A situation where there is no unique solution is when the objective function and the constraint are equal, in which case any interior solution is optimal and generates the same value in the objective function since there would not be a unique minimum value for the multiplier.
+
+Let $D$ be the set of feasible demands that solve the problem, we define this set as follows:
+	\begin{equation*}D = \left\{\frac{q}{\alpha_j} e_j : \frac{w_j}{\alpha_j} \leq \frac{w_i}{\alpha_i} \:\forall i=1,\ldots , n \right\}\end{equation*}
+where $e_j$ denotes the $j$-th component of the canonical basis of $\mathbb{R}^n$. Then the solution to the problem is any $x_j \in D$.
+
+Thus, the condition for a unique solution to the problem is that there exists only one ratio $w_i / \alpha_i$ compatible with
+	\begin{equation*}\lambda = \min_i \frac{w_i}{\alpha_i}\end{equation*}
+and thus we guarantee that the solution is not interior. 
+
+The cost function is given by
+	\begin{equation*}C(q,w) = q \cdot \min\left\{\frac{w_1}{\alpha_1},\ldots , \frac{w_2}{\alpha_2}\right\}\end{equation*}
+since having perfect substitution of factors and the solution being non-interior, one will choose to produce using only the productive factor whose cost-productivity ratio is lower.
+
+To fix ideas, it is useful to think about the case in $\mathbb{R}^2$. If the slope is determined according to
+	\begin{equation*}m_{f(x_1,x_2)} = \frac{\partial f / \partial x_2}{\partial f / \partial x_1}\end{equation*}
+one would need to compare whether this slope is greater than, less than, or equal to the price ratio $r_p = p_{x_2}/p_{x_1}$. There are three possible cases:
+
+\begin{enumerate}
+\item $m_{f(x_1,x_2)}>r_p$, then the optimal solution is $x_1^*=0$ and $x_2^* > 0$.
+\item $m_{f(x_1,x_2)}<r_p$, then the optimal solution is $x_1^*>0$ and $x_2^* = 0$.
+\item $m_{f(x_1,x_2)}=r_p$, then the optimal solution is any combination of positive values of $x_1$ and $x_2$ that respect the constraint. Therefore, the solution is not unique and there are infinitely many solutions for this case.
+\end{enumerate}
+\end{example}
+
+**Remark.** \ref{cost-linear} gives us the following interpretation of the Lagrange multiplier: It expresses how much the optimal solution value of a minimization (resp. maximization) problem decreases (resp. increases) when the parameters of the problem change. This interpretation extends to the other examples, but the maximization or minimization of the ratio that equals the multiplier makes this completely clear. The formalization of this follows next in the Envelope Theorem.
+
+## Cobb-Douglas
+
+\begin{example}\label{cost-cobb-douglas}
+In the city of Titirilqu\'en all firms minimize their operating costs. We assume that there are $n$ productive factors with a unit cost of $w_i$ per unit and that there are $m$ firms in the city producing the same product. The representative firm in the city has a production structure that can be represented by the following function:
+	\begin{equation*}
+	f(x)= A \prod_{i=1}^n x_i^{\alpha_i}
+	\end{equation*}
+
+Due to the form of the function presented, the optimal solution to the problem leads to an interior solution. That is, we can find the solution directly using the Lagrangian.
+
+What we want to obtain is the factor demand $x_i(w,q)$, where $x_i$ is the demand for the $i$-th input as a function of $w$ (a vector in $\mathbb{R}^n_+$ representing the costs of the $n$ inputs) and $q$ representing a fixed production level. This demand comes from the following problem:
+	\begin{equation*}
+	\begin{array}{cl}
+	\displaystyle \min_{x} 		& \sum_{i=1}^n w_i x_i 	 \\
+	\text{s.t.}					& f(x) \geq  q,\:x_i \geq 0
+	\end{array}
+	\end{equation*}
+which can be rewritten as
+	\begin{equation*}
+	\begin{array}{cl}
+	\displaystyle \min_{x}		& \sum_{i=1}^n w_i x_i 	 \\
+	\text{s.t.}					& f(x) =  q
+	\end{array}
+	\end{equation*}
+
+For a fixed production level, say $q$, we have
+	\begin{equation*}
+	q= A \prod_{i=1}^n x_i^{\alpha_i}
+	\end{equation*}
+and the minimization problem is:
+	\begin{equation*}
+	\begin{array}{cl}
+	\displaystyle \min_{x}		& \sum_{i=1}^n w_i x_i 	 \\
+	\text{s.t.}					& A \prod_{i=1}^n x_i^{\alpha_i} = q
+	\end{array}
+	\end{equation*}
+
+With this in mind, we write the Lagrangian function
+\begin{equation*}
+L(x,\lambda) = \sum_{i=1}^n w_i x_i - \lambda \left(A\prod_{i=1}^n x_i^{\alpha_i} - q\right).
+\end{equation*}
+
+The solution is interior ($x_i >  0 :\ \forall i$) such that $\lambda = \frac{w_i}{\partial f / \partial x_i}$ and the first-order conditions are the following:
+	\begin{align}
+	\label{cd1} \frac{\partial L}{\partial x_i} &= w_i - \frac{\lambda  \alpha_i A\prod_{i=1}^n x_i^{\alpha_i}}{x_i} = 0 \tag{*} \\
+	\label{cd2} \frac{\partial L}{\partial \lambda} &= q - A\prod_{i=1}^n x_i^{\alpha_i} = 0. \tag{**}
+	\end{align}
+
+From \eqref{cd1} we solve for $x_i$
+	\begin{equation*}
+	x_i = \frac{\lambda \alpha_i A\prod_{i=1}^n x_i^{\alpha_i}}{w_i} = \frac{\lambda \alpha_i q}{w_i}
+	\end{equation*}
+
+To obtain the multiplier, we define $\sum_{i=1}^n \alpha_i = k$ to simplify notation. From the previous part, we take the last result, substitute it into \eqref{cd2}, and obtain
+	\begin{equation*}
+	q^{1 - k}=A\lambda^{k} \cdot \prod_{i=1}^n \left( \frac{\alpha_i}{w_i}\right)^{\alpha_i}
+	\end{equation*}
+Rearranging terms, we obtain the multiplier
+	\begin{eqnarray*}
+	\lambda^{k} &=& \frac{q^{1 - k}}{A} \cdot \frac{1}{\prod_1^n \left( \frac{\alpha_i}{w_i}\right)^{\alpha_i}} \\
+	\lambda &=& q^{(1-k)/k} \left( \frac{\prod_{i=1}^n w_i^{\alpha_i / k}}{A^{1/k} \prod_{i=1}^n \alpha_i^{\alpha_i / k}} \right)
+	\end{eqnarray*}
+
+Substituting the multiplier into \eqref{cd1}, we obtain the demand for the $j$-th input.
+	\begin{eqnarray*}
+	x_j &=& q^{(1-k)/k} \left( \frac{\prod_{i=1}^n w_i^{\alpha_i / \sum_1^n \alpha_i}}{A^{1/k} 	\prod_{i=1}^n \alpha_i^{\alpha_i / k}} \right) \cdot \frac{\alpha_j q}{w_j} \\
+	x_j &=& \left( \frac{q^{1/k} \alpha_i}{w_i} \right)\cdot \frac{\prod_{i=1}^n w_i^{\alpha_i/k}}				{A^{1/k} \prod_{i=1}^n \alpha_i^{\alpha_i/k}} \\
+	x_j &=& \left( \frac{q}{A}\right)^{1/k} \cdot \frac{\prod_{i=1}^n w_i^{\alpha_i/k}}{\prod_{i=1}^n 		\alpha_i^{\alpha_i/k}}\cdot \frac{\alpha_j}{w_j}
+	\end{eqnarray*}
+For the cost function, multiply the optimal demand by $w_j$ and add the $n$ terms by applying the summation $\sum_{j=1}^n (\cdot)$. We obtain
+	\begin{equation*}
+	C(q,w) = \sum_{j=1}^n w_j x_j = \left( \frac{q}{A}\right)^{1/k} \cdot \frac{\prod_{i=1}^n w_i^{\alpha_i/k}}{\prod_{i=1}^n \alpha_i^{\alpha_i/k}} \cdot k
+	\end{equation*}
+\end{example}
+
+## Leontief (Fixed-Proportions)
+
+\begin{example}\label{utility-leontief}
+Assume that Titirilqu\'en stopped importing hot dogs and now produces them domestically. The representative hot dogs factory has the following production function:
+	\begin{equation*}f(x) = \min_{i}\{x_i / \alpha_i\}\end{equation*}
+where $\alpha_i > 0$ $\forall i\in\{1,\ldots , n\}$ is the number of units of $x_i$ required to produce one unit of output (e.g., one hot dog). For $n\geq 2$ the function is not differentiable.
+
+The problem has the same structure as the previous example but it is not possible to solve using the Lagrangian. However, it is not very difficult to notice that the vector $x$ of optimal demands is such that
+	\begin{equation*}x_1 / \alpha_1 = \ldots = x_n / \alpha_n\end{equation*}
+Each of the arguments is equal to a constant value $x_j / \alpha_j = k$, then we have
+	\begin{equation*}
+	x_j = \alpha_j q 
+	\end{equation*}
+For the cost function, multiply the optimal demand by $w_j$ and add the $n$ terms by applying the summation $\sum_{j=1}^n (\cdot)$. We obtain
+	\begin{equation*} C(q,w) = \sum_{j=1}^n w_j \alpha_j \end{equation*}
+\end{example}
+
+## Constant Elasticity of Substitution (CES)
+
+\begin{example}\label{cost-ces}
+Assume that the representative wineyard outside the city of Titirilqu\'en has the following production function:
+	\begin{equation*}
+	f(x)= A\left(\sum_{1}^{n}{\alpha_i x_i^ \rho}\right)^{v / \rho}
+	\end{equation*} 
+where the parameters $A,\:\alpha_i,\:\rho,\:v$ are positive and $\rho\in(0,1)$. 
+
+To simplify the algebraic development, the production function for a fixed production level can be expressed as
+	\begin{equation*}
+	q^{\frac{\rho}{v}} = A^{\frac{\rho}{v}} \left(\sum_{i=1}^n \alpha_i x_i^\rho \right)
+	\end{equation*}
+From this we form the Lagrangian of the problem
+	\begin{equation*}
+	L(x,\lambda) = \sum_{1}^n w_i x_i - \lambda \left(A^{\frac{\rho}{v}} \left(\sum_{i=1}^n \alpha_i x_i^\rho\right) - q^{\frac{\rho}{v}} \right)
+	\end{equation*}
+The solution is interior ($x_i >  0$ $\forall i$) such that 
+\begin{equation*}\lambda = \frac{w_i}{\partial f / \partial x_i}\end{equation*}
+and the first-order conditions are the following:
+	\begin{align} 
+	\frac{\partial L}{\partial x_i} &= w_i - \lambda A^{\frac{\rho}{v}} \rho \alpha_i x_i^{\rho - 1} = 0 \nonumber \\
+	\label{ces1} \frac{\partial L}{\partial \lambda} &= q^{\frac{\rho}{v}} - A^{\frac{\rho}{v}} \left(\sum_{i=1}^n \alpha_i x_i^\rho \right) = 0 \tag{*}
+	\end{align}
+From \eqref{ces1} we solve for $x_i$
+	\begin{equation*}w_i = \lambda A^{\frac{\rho}{v}} \rho \alpha_i x_i^{\rho - 1}\end{equation*}
+	\begin{gather} \label{equis-i}
+	x_i = \left( \frac{\lambda A^{\frac{\rho}{v}}\rho a_i}{w_i} \right)^{\frac{1}{1-\rho}} \tag{**}
+	\end{gather}
+From this result, the idea is to form the production function again. To do this, it suffices to raise to the power $\rho$, then multiply by $\alpha_i$, add the $n$ terms by applying the summation $\sum_{i=1}^n (\cdot)$, and multiply by $A^\frac{\rho}{v}$ to arrive at an expression equivalent to $q^\frac{\rho}{v}$. Solving for $q$ we obtain
+	\begin{equation*}
+	q = A^{\frac{1}{1-\rho}} (\lambda \rho )^{\frac{v}{1-\rho}} \left( \sum_{i=1}^n a_i^{\frac{1}{1-\rho}} w_i^{\frac{\rho}{\rho -1}} \right)^{\frac{v}{\rho}}
+	\end{equation*}
+
+We can solve for the multiplier in order to substitute into \eqref{equis-i}
+	\begin{equation*}
+	\lambda^{\frac{1}{1-\rho}} = \frac{q^{\frac{1}{v}}}{A^{\frac{1}{v(1-\rho)}} \rho^{\frac{1}{1-\rho}} \left(\displaystyle \sum_{i=1}^n a_i^{\frac{1}{1-\rho}} w_i^{\frac{\rho}{\rho-1}} \right)^{\frac{1}{\rho}}}
+	\end{equation*}
+
+Substituting the multiplier, which we intentionally left raised to $\frac{1}{1-\rho}$ to substitute directly into \eqref{equis-i}, we obtain the conditional demand for the $j$-th factor
+	\begin{equation*}
+	x_j = \left( \frac{q}{A} \right)^{\frac{1}{v}} \frac{a_j^{\frac{1}{1-\rho}} w_j^{\frac{1}{\rho-1}}}{\left( \displaystyle \sum_{j=1}^n a_j^{\frac{1}{1-\rho}} w_j^{\frac{1}{1-\rho}} \right)^{\frac{1}{\rho}}}
+	\end{equation*}
+
+Now we only need to find the cost function, for which it suffices to multiply by $w_i$ and add the $n$ terms by applying the summation $\sum_{j=1}^n (\cdot)$. We obtain 
+	\begin{equation*}
+	\sum_{j=1}^n w_j x_j = \left( \frac{q}{A} \right)^{\frac{1}{v}} \frac{\displaystyle \sum_{j=1}^n a_i^{\frac{1}{1-\rho}} w_i^{\frac{\rho}{\rho-1}}}{\left( \displaystyle \sum_{i=1}^n a_i^{\frac{1}{1-\rho}} w_i^{\frac{1}{1-\rho}} \right)^{\frac{1}{\rho}}}
+	\end{equation*}
+In this last equation we need to adjust the summations, which are independent of the index, and we obtain
+	\begin{equation*}C(q,w) = \sum_{i=1}^n w_i x_i = \left( \frac{q}{A} \right)^{\frac{1}{v}} \left( \displaystyle \sum_{i=1}^n a_i^{\frac{1}{1-\rho}} w_i^{\frac{\rho}{\rho -1}} \right)^{\frac{\rho -1}{\rho}}
+	\end{equation*}
+\end{example}
+
+**Remark.** Note that the CES function is a generalization of the linear, Cobb-Douglas, and Leontief functions.
+
+Consider a CES function with capital ($K$) and labor ($L$) as productive factors:
+	\begin{equation*}
+	f(K,L) = \left(\alpha K^\rho + (1-\alpha) L^\rho \right)^{1/\rho}
+	\end{equation*}
+
+Take $\rho = 1$ to obtain the linear function:
+	\begin{equation*}
+	f(K,L) = \left(\alpha K + (1-\alpha) L \right).
+	\end{equation*}
+
+Take $\rho \to 0$ to obtain the Cobb-Douglas function:
+	\begin{align*}
+	f(K,L) &= \lim_{\rho \to 0} \exp\left[\log\left(\alpha K^\rho + (1-\alpha) L^\rho \right)^{1/\rho}\right] \\
+		   &= \lim_{\rho \to 0} \exp\left[\frac{\alpha K^{\rho}\log(K) + (1-\alpha)L^{\rho}\log(L)}{\alpha K^{\rho} + (1-\alpha)L^{\rho}} \right] \\
+		   &= \lim_{\rho \to 0} \exp\left[\alpha L^\rho \log(K) + (1-\alpha) L^\rho \log(L) \right] \\
+		   &= K^{\alpha} L^{1-\alpha}.
+	\end{align*}
+
+Take $\rho \to -\infty$ to obtain the Leontief function:
+	\begin{align*}
+	f(K,L) &= \lim_{\rho \to -\infty} \exp\left[\log\left(\alpha K^\rho + (1-\alpha) L^\rho \right)^{1/\rho}\right] \\
+		   &= \lim_{\rho \to -\infty} \exp\left[\frac{\log(\alpha K^\alpha + (1-\alpha) L^\rho)}{1/\rho} \right] \\
+		   &= \lim_{\rho \to -\infty} \exp\left[\frac{\alpha K^\rho \log(K) + (1-\alpha) L^\rho \log(L)}{\alpha K^\rho + (1-\alpha) L^\rho} \right].
+	\end{align*}
+Let $K < L$ and divide numerator and denominator by $K^\rho$:
+	\begin{align*}
+	f(K,L) &= \lim_{\rho \to -\infty} \exp\left[\frac{\alpha \log(K) + (1-\alpha) (K/L)^\rho \log(L)}{\alpha + (1-\alpha) (K/L)^\rho} \right] \\
+		   &= \exp[\log(K)] \\
+		   &= \min\{K,L\}.
+	\end{align*}
