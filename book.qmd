@@ -39,19 +39,16 @@ knitr::opts_chunk$set(echo = TRUE, message = FALSE)
 
 \mainmatter
 
-```{r child = 'chapters/01-hyperplane.qmd', eval = T}
+```{r child = 'chapters/01-conditions.qmd', eval = T}
 ```
 
-```{r child = 'chapters/02-conditions.qmd', eval = T}
+```{r child = 'chapters/02-cost.qmd', eval = T}
 ```
 
-```{r child = 'chapters/03-cost.qmd', eval = T}
+```{r child = 'chapters/03-utility.qmd', eval = T}
 ```
 
-```{r child = 'chapters/04-utility.qmd', eval = T}
-```
-
-```{r child = 'chapters/05-envelope.qmd', eval = T}
+```{r child = 'chapters/04-envelope.qmd', eval = T}
 ```
 
 # References
